@@ -14,10 +14,20 @@ class SiswaController extends Controller
     {
         $user = Auth::user();
         
-        $totalBayar = Pembayaran::where('pembayarans.user_id', $user->id)
-            ->where('pembayarans.status', 'approved')
-            ->join('jenis_pembayarans', 'pembayarans.jenis_pembayaran_id', '=', 'jenis_pembayarans.id')
-            ->sum('jenis_pembayarans.nominal');
+        // Menghitung total tagihan yang belum dilunasi
+        $jenisPembayaran = JenisPembayaran::where('status', true)->get();
+        $totalBelumDibayar = 0;
+        
+        foreach ($jenisPembayaran as $jenis) {
+            $isLunas = Pembayaran::where('user_id', $user->id)
+                ->where('jenis_pembayaran_id', $jenis->id)
+                ->where('status', 'approved')
+                ->exists();
+                
+            if (!$isLunas) {
+                $totalBelumDibayar += $jenis->nominal;
+            }
+        }
             
         $pendingCount = Pembayaran::where('pembayarans.user_id', $user->id)
             ->where('pembayarans.status', 'pending')->count();
@@ -35,7 +45,7 @@ class SiswaController extends Controller
             ->take(5)
             ->get();
 
-        return view('siswa.dashboard', compact('totalBayar', 'pendingCount', 'tagihanMendekatiTenggat', 'pembayaranTerbaru'));
+        return view('siswa.dashboard', compact('totalBelumDibayar', 'pendingCount', 'tagihanMendekatiTenggat', 'pembayaranTerbaru'));
     }
 
     public function tagihan()

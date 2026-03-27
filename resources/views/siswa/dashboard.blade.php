@@ -21,8 +21,8 @@
             <p class="student-mobile-subtitle">Manage your school expenses</p>
 
             <div class="student-mobile-hero">
-                <div class="student-mobile-hero-label">Total Dibayar</div>
-                <div class="student-mobile-hero-amount">Rp {{ number_format($totalBayar, 0, ',', '.') }}</div>
+                <div class="student-mobile-hero-label">Total Belum Dibayar</div>
+                <div class="student-mobile-hero-amount">Rp {{ number_format($totalBelumDibayar, 0, ',', '.') }}</div>
                 <div class="student-mobile-hero-meta">
                     <span class="student-mobile-hero-date">{{ now()->translatedFormat('d F Y') }}</span>
                     <a href="{{ route('siswa.tagihan.index') }}" class="student-mobile-pay-btn">Pay Now</a>
@@ -79,8 +79,8 @@
                 <div class="info-box mb-3">
                     <span class="info-box-icon bg-success elevation-1"><i class="fas fa-money-bill"></i></span>
                     <div class="info-box-content">
-                        <span class="info-box-text">Total Dibayar</span>
-                        <span class="info-box-number">Rp {{ number_format($totalBayar, 0, ',', '.') }}</span>
+                        <span class="info-box-text">Total Belum Dibayar</span>
+                        <span class="info-box-number">Rp {{ number_format($totalBelumDibayar, 0, ',', '.') }}</span>
                     </div>
                 </div>
             </div>
